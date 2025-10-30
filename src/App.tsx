@@ -1,26 +1,20 @@
-import React from 'react';
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import Sidebar from './components/Sidebar';
+import Home from './pages/Home';
+import Contact from './pages/Contact';
 import './App.css';
 
-function App() {
+const App: React.FC = () => {
+  const [page, setPage] = useState<'home' | 'contact'>('home');
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-container">
+      <Sidebar setPage={setPage} />
+      <div className="content">
+        {page === 'home' ? <Home /> : <Contact />}
+      </div>
     </div>
   );
-}
+};
 
 export default App;
